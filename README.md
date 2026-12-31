@@ -41,6 +41,26 @@ it is spherical.
 > explicit hypothesis, so it is never assumed as an axiom. If an OpenAI claim
 > is wrong, only the corollaries that cite it fall.
 
+## December 31, 2026: four extraordinary upstream claims
+
+The new [OpenAI math release](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026) potentially changes
+the landscape of number theory, fluid dynamics, classical spacetime and
+computability:
+
+| Family | Headline claim, if validated | Practical research target |
+|---|---|---|
+| [389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-389) | An arithmetic tensor curve unifies Grand RH, Ramanujan and major Langlands results | Certified number-field computation; arithmetic expanders |
+| [388](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-388) | Robust singularities in unforced 3D Navier–Stokes at every positive viscosity | Adversarial CFD convergence tests |
+| [390](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-390) | Weak and strong cosmic censorship fail robustly in smooth vacuum gravity | Numerical relativity and causal-visibility diagnostics |
+| [391](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-391) | A six-body Newtonian survival probability encodes a universal halting probability | Stress testing and validated integration; limits of universal simulation guarantees |
+
+The updated upstream Lean catalogue includes selected headline proof artifacts
+for all four families. **math2 has not independently rebuilt or semantically
+verified them.** See the [December 31 claims and application dossier](docs/DECEMBER_31_2026_CLAIMS.md)
+for the pinned primary sources, exact comparator links, limitations and
+testable research queue. This update does not change the earlier audited
+corollary counts or vendored snapshot.
+
 ## Headline
 
 **OpenAI's Landau–Siegel statement follows from its 7/8 statement.** Family 003
