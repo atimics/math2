@@ -61,9 +61,17 @@ def record_axioms(item, report):
 
 def run_command(cwd, log, command):
     # A fresh transient unit keeps the comparator's Unix socket restriction in CI.
-    wrapped = ["systemd-run", "--user", "--wait", "--pipe", "--collect",
+    # A GitHub-hosted runner need not have a user bus. Ask the system
+    # manager to launch a restricted service as the unprivileged runner.
+    if os.getuid() == 0:
+        raise ValueError("Refusing to run Lean as root")
+    launch = ["systemd-run", "--user"]
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        launch = ["sudo", "-n", "systemd-run", f"--uid={os.getuid()}", f"--gid={os.getgid()}"]
+    wrapped = [*launch, "--wait", "--pipe", "--collect", "--property=NoNewPrivileges=true",
                "--property=RestrictAddressFamilies=~AF_UNIX", "--working-directory", str(cwd),
-               "-E", "PATH=" + os.environ["PATH"], *command]
+               "-E", "HOME=" + os.environ["HOME"], "-E", "PATH=" + os.environ["PATH"],
+               "--", shutil.which(command[0]) or command[0], *command[1:]]
     with log.open("w") as stream:
         print("$", *wrapped, file=stream, flush=True)
         subprocess.run(wrapped, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT, check=True)
@@ -76,8 +84,12 @@ def execute(key, item, upstream, out):
         config = configuration(key, item, upstream, out)
         stages[stage] = "passed"
         stage = STAGES[1]
-        run_command(upstream, out / f"{key}.comparator.log",
-                    ["lake", "env", "comparator", config])
+        # Comparator builds the challenge and solution itself, in that
+        # order. Never pre-build the solution outside its sandbox.
+        comparison = out / f"{key}.comparator.log"
+        run_command(upstream, comparison, ["lake", "env", "comparator", config])
+        if "Your solution is okay!" not in comparison.read_text().splitlines():
+            raise ValueError("Missing completion marker from the pinned comparator")
         stages[stage] = "passed"
 
         stage = STAGES[2]
@@ -88,7 +100,10 @@ def execute(key, item, upstream, out):
                          f"#check @{symbol}\n#print axioms {symbol}\n")
         report = out / f"{key}.statement.log"
         run_command(upstream, report, ["lake", "env", "lean", str(probe.resolve())])
-        record_axioms(item, report.read_text())
+        output = report.read_text()
+        if not any(line.startswith(symbol) for line in output.splitlines()):
+            raise ValueError("Missing Lean statement for " + symbol)
+        record_axioms(item, output)
         stages[stage] = "passed"
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         stages[stage] = "failed"

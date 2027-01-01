@@ -64,9 +64,17 @@ class FrontierTest(unittest.TestCase):
         self.assertEqual(self.item["observed_axioms"], ["sorryAx"])
 
     @patch("frontier.run_command")
+    def test_empty_comparator_log_never_passes(self, run):
+        run.side_effect = lambda cwd, log, cmd: log.write_text("")
+        self.assertFalse(frontier.execute(self.name, self.item, self.root, self.out))
+        self.assertEqual(self.item["stages"]["comparator"], "failed")
+        self.assertEqual(self.item["stages"]["statement_and_axioms"], "unrun")
+
+    @patch("frontier.run_command")
     def test_machine_pass_never_resolves_domain_review(self, run):
         run.side_effect = lambda cwd, log, cmd: log.write_text(
-            f"'{self.symbol}' depends on axioms: [propext]\n")
+            "Your solution is okay!\n" if "comparator" in cmd else
+            f"{self.symbol} : True\n'{self.symbol}' depends on axioms: [propext]\n")
         self.assertTrue(frontier.execute(self.name, self.item, self.root, self.out))
         self.assertEqual(self.item["observed_axioms"], ["propext"])
         self.assertEqual(self.doc["families"]["388"]["domain_review"], "pending")

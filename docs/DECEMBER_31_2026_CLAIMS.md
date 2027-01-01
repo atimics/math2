@@ -233,8 +233,10 @@ named declaration was reported axiom-free. Inspect the stage result too.
 For an offline inventory run `python3 scripts/frontier.py 388` in math2.
 This writes `packet/packet.json` with every check unrun. Use
 `python3 scripts/test_frontier.py` to exercise the failure cases without
-a build. The full manual job requires Linux, user systemd, Landlock, sufficient
-runner disk and RAM, and the pinned tools. A setup failure leaves the
+a build. The full manual job requires Linux, systemd, Landlock, sufficient
+runner disk and RAM, and the pinned tools. Hosted jobs use the system manager
+to start a restricted service as the unprivileged runner. Local runs use the
+user manager. Comparator itself builds both modules before the Lean probe. A setup failure leaves the
 checks unrun. An interrupted run can leave partial logs.
 
 For formal review, follow
