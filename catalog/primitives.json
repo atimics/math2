@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "description": "Selected reusable, audited math2 declarations. The Lean signatures, not this index, define the mathematics. Dependency edges are named composition routes among selected primitives, not a complete Lean transitive dependency graph.",
+  "upstream_snapshot": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "primitives": [
+    {
+      "id": "approximation.mobius",
+      "operation": "Transport an approximation spectrum",
+      "theme": "invariant transport",
+      "module": "Math2.Approximation",
+      "import": "Math2",
+      "symbol": "Math2.approximationSpectrum_mobius",
+      "evidence": "kernel-general",
+      "source_families": [
+        "017"
+      ],
+      "upstream_assumptions": [],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Irrational real x",
+        "Rational a, b, c, d with ad − bc ≠ 0"
+      ],
+      "output": "Equality of the full Liouville-exponent spectra of x and (ax+b)/(cx+d).",
+      "limits": "An invariant equality, not a numerical method for computing the spectrum."
+    },
+    {
+      "id": "approximation.pi",
+      "operation": "Specialize a source spectrum",
+      "theme": "invariant transport",
+      "module": "Math2.Approximation",
+      "import": "Math2",
+      "symbol": "Math2.pi_spectrum",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "017"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.PiExponentMain"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Proof of the family-017 PiExponentMain proposition"
+      ],
+      "output": "approximationSpectrum π = Set.Iic 2.",
+      "limits": "The π premise is not rebuilt by math2."
+    },
+    {
+      "id": "approximation.pi_mobius",
+      "operation": "Compose source spectrum with coordinate transport",
+      "theme": "invariant transport",
+      "module": "Math2.Approximation",
+      "import": "Math2",
+      "symbol": "Math2.mobius_pi_spectrum",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "017"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.PiExponentMain"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [
+        "approximation.pi",
+        "approximation.mobius"
+      ],
+      "inputs": [
+        "Proof of family-017 PiExponentMain",
+        "Rational a, b, c, d with ad − bc ≠ 0"
+      ],
+      "output": "approximationSpectrum ((aπ+b)/(cπ+d)) = Set.Iic 2.",
+      "limits": "No extra upstream premise; no numerical convergence or approximation algorithm claimed."
+    },
+    {
+      "id": "algebra.split_inverse",
+      "operation": "Turn a strict split inverse into a projection",
+      "theme": "witness transformation",
+      "module": "Math2.Algebra",
+      "import": "Math2",
+      "symbol": "Math2.projection_of_split_inverse",
+      "evidence": "kernel-general",
+      "source_families": [
+        "197"
+      ],
+      "upstream_assumptions": [],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Ring R",
+        "Witnesses a, b with ab = 1 and ba ≠ 1"
+      ],
+      "output": "Nontrivial idempotent ba; a(1−ba)=0 and 1−ba ≠ 0.",
+      "limits": "Requires a concrete proof of strict one-sided invertibility; not a witness search."
+    },
+    {
+      "id": "algebra.base_change",
+      "operation": "Transport a direct-finiteness counterexample",
+      "theme": "witness transformation",
+      "module": "Corollaries.GroupRings",
+      "import": "Math2",
+      "symbol": "Corollaries.directFiniteness_transfer",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "197"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.KaplanskyMainClaim"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Proof of family-197 KaplanskyMainClaim",
+        "Target field L admitting a map from the witness field K"
+      ],
+      "output": "Existential strict one-sided inverse in L[G] for every admitted field map.",
+      "limits": "Does not construct the original group or cover fields lacking the map K →+* L."
+    },
+    {
+      "id": "algebra.extension_projection",
+      "operation": "Compose base change with projection production",
+      "theme": "witness transformation",
+      "module": "Math2.Algebra",
+      "import": "Math2",
+      "symbol": "Math2.projection_of_kaplansky_extension",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "197"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.KaplanskyMainClaim"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [
+        "algebra.base_change",
+        "algebra.split_inverse"
+      ],
+      "inputs": [
+        "Proof of family-197 KaplanskyMainClaim",
+        "Target field L admitting a map from the witness field K"
+      ],
+      "output": "Existential nontrivial idempotent in L[G].",
+      "limits": "Not a claim about all fields of characteristic 2 unless such a map exists; no effective witness extraction."
+    },
+    {
+      "id": "analysis.zero_gap",
+      "operation": "Restrict a zero-free region to real zeros",
+      "theme": "bound specialization",
+      "module": "Corollaries.SevenEighths",
+      "import": "Math2",
+      "symbol": "Corollaries.real_zero_le_seven_eighths",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "003"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.DirichletSevenEighths"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Proof of family-003 DirichletSevenEighths",
+        "Nontrivial Dirichlet character and a real zero β"
+      ],
+      "output": "β ≤ 7/8, uniformly in modulus.",
+      "limits": "Conditional on the zero-free premise; the theorem supplies a bound, not a zero-finder."
+    },
+    {
+      "id": "analysis.siegel_gap",
+      "operation": "Translate uniform zero gap into logarithmic separation",
+      "theme": "bound specialization",
+      "module": "Corollaries.SevenEighths",
+      "import": "Math2",
+      "symbol": "Corollaries.siegel_explicit",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "003"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.DirichletSevenEighths"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [
+        "analysis.zero_gap"
+      ],
+      "inputs": [
+        "Proof of family-003 DirichletSevenEighths",
+        "Primitive real nonprincipal character, q≥3 and β∈(0,1) a real zero"
+      ],
+      "output": "(1−β) log q ≥ log 3/8.",
+      "limits": "No independent proof of DirichletSevenEighths or an algorithm for character sums."
+    },
+    {
+      "id": "analysis.zeta_zero_free",
+      "operation": "Specialize Dirichlet family to modulus one",
+      "theme": "bound specialization",
+      "module": "Corollaries.SevenEighths",
+      "import": "Math2",
+      "symbol": "Corollaries.zeta_of_sevenEighths",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "003"
+      ],
+      "upstream_assumptions": [
+        "OAIHyp.DirichletSevenEighths"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Proof of family-003 DirichletSevenEighths",
+        "Complex s with Re(s) > 7/8"
+      ],
+      "output": "riemannZeta s ≠ 0 (the library's totalized value at s=1 handled separately).",
+      "limits": "This is a zero-free region, not full RH."
+    },
+    {
+      "id": "optimization.diagonal_lift",
+      "operation": "Embed an orthant lift into a semidefinite lift",
+      "theme": "representation transfer",
+      "module": "Fidelity.ExtensionComplexity",
+      "import": "Fidelity.ExtensionComplexity",
+      "symbol": "Fidelity.hasAffineLift_of_hasLPLift",
+      "evidence": "kernel-general",
+      "source_families": [
+        "126"
+      ],
+      "upstream_assumptions": [],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "HasLPLift n r: affine orthant lift of the perfect-matching polytope"
+      ],
+      "output": "OAI.PerfectMatchingPSD.HasAffineLift n r, same size.",
+      "limits": "Statement is for the formal perfect-matching-polytope model; does not optimize an LP instance."
+    },
+    {
+      "id": "optimization.lp_lower_bound",
+      "operation": "Transfer a PSD lower bound to LP lifts",
+      "theme": "representation transfer",
+      "module": "Fidelity.ExtensionComplexity",
+      "import": "Fidelity.ExtensionComplexity",
+      "symbol": "Fidelity.lp_lift_lower_bound",
+      "evidence": "kernel-conditional",
+      "source_families": [
+        "126"
+      ],
+      "upstream_assumptions": [
+        "type_of% @OAI.PerfectMatchingPSD.affine_lift_lower_bound"
+      ],
+      "rebuilt_families": [],
+      "depends_on": [
+        "optimization.diagonal_lift"
+      ],
+      "inputs": [
+        "Proof of family-126 PSD affine-lift lower-bound statement"
+      ],
+      "output": "For C>0, sufficiently large even n: every LP lift of size r satisfies n^C < r.",
+      "limits": "Asymptotic bound, not a runtime prediction or a universal bound for other polytopes."
+    },
+    {
+      "id": "logic.elliott_equivalence",
+      "operation": "Equate two formal proposition interfaces",
+      "theme": "representation equivalence",
+      "module": "Fidelity.Redundancies",
+      "import": "Fidelity.Redundancies",
+      "symbol": "Fidelity.twoPoint_binary_iff_ordinaryElliott",
+      "evidence": "kernel-general",
+      "source_families": [
+        "007"
+      ],
+      "upstream_assumptions": [],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "The two comparator proposition definitions (no proof of either assumed)"
+      ],
+      "output": "Logical equivalence of the binary corrected Elliott comparator statements.",
+      "limits": "Equivalent statements do not prove either statement; distinct upstream evidence remains valuable."
+    },
+    {
+      "id": "dynamics.cellular_one_sided",
+      "operation": "Transfer a group-ring witness to non-surjective dynamics",
+      "theme": "representation transfer",
+      "module": "Fidelity.Surjunctivity",
+      "import": "Fidelity.Surjunctivity",
+      "symbol": "Fidelity.cellular_injective_not_surjective",
+      "evidence": "kernel-general",
+      "source_families": [
+        "197"
+      ],
+      "upstream_assumptions": [],
+      "rebuilt_families": [],
+      "depends_on": [],
+      "inputs": [
+        "Field K and group G",
+        "Group-ring witnesses a,b with ab=1 and ba≠1"
+      ],
+      "output": "Injectivity and failure of surjectivity for cellular b.",
+      "limits": "The actual ring witness must be supplied; no physical simulation or algorithmic impossibility claim follows."
+    },
+    {
+      "id": "geometry.algebraic_ramsey",
+      "operation": "Classify algebraic point configurations by a sphere certificate",
+      "theme": "representation equivalence",
+      "module": "EndToEnd.AlgebraicRamsey",
+      "import": "EndToEnd.AlgebraicRamsey",
+      "symbol": "EndToEnd.algebraic_ramsey_iff_cospherical",
+      "evidence": "kernel-end-to-end",
+      "source_families": [
+        "172"
+      ],
+      "upstream_assumptions": [],
+      "rebuilt_families": [
+        "172"
+      ],
+      "depends_on": [],
+      "inputs": [
+        "Injective finite configuration, at least two points, positive dimension",
+        "Full affine span and coordinates algebraic over ℚ"
+      ],
+      "output": "Euclidean Ramsey iff the range is cospherical.",
+      "limits": "No unproved upstream premise in this theorem; not a decision algorithm for arbitrary real configurations. Import EndToEnd separately from comparator-backed Fidelity."
+    }
+  ]
+}
