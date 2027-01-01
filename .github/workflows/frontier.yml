@@ -1,0 +1,93 @@
+name: Frontier review packet
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: Upstream family to check (start with 388)
+        type: choice
+        options: ['388', '389', '390', '391']
+        required: true
+        default: '388'
+
+permissions:
+  contents: read
+
+jobs:
+  packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      FAMILY: ${{ inputs.family }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record all pending and unselected checks
+        run: |
+          python3 scripts/frontier.py "$FAMILY"
+          cp catalog/frontier.json .github/workflows/frontier.yml packet/
+      - uses: actions/checkout@v4
+        with:
+          repository: openai/math
+          ref: a2bbc6fd79ca59f967fa6599169d1e688ca75185
+          path: upstream
+          sparse-checkout: lean
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover/comparator
+          ref: d03acab154d269c06e60e4de7e4cc85deebff94b
+          path: comparator
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Zouuup/landrun
+          ref: 68b39a385e2fa545f3c1ff25cdece2e921e590c5
+          path: landrun
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: inputs.family != '388'
+        with:
+          repository: ammkrn/nanoda_lib
+          ref: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+          path: nanoda
+          persist-credentials: false
+      - name: Install pinned Lean
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: upstream/lean
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          build: false
+          lint: false
+          test: false
+      - name: Build comparator tools and fetch the pinned library cache
+        shell: bash
+        run: |
+          exec > >(tee packet/setup.log) 2>&1
+          mkdir -p "$RUNNER_TEMP/tools"
+          export ELAN_TOOLCHAIN="$(cat upstream/lean/lean-toolchain)"
+          (cd comparator && lake build lean4export comparator)
+          cp comparator/.lake/build/bin/comparator comparator/.lake/packages/lean4export/.lake/build/bin/lean4export "$RUNNER_TEMP/tools/"
+          cp comparator/lake-manifest.json packet/comparator-manifest.json
+          (cd landrun && go build -o "$RUNNER_TEMP/tools/landrun" ./cmd/landrun)
+          if [[ "$FAMILY" != 388 ]]; then
+            (cd nanoda && cargo build --locked --release)
+            cp nanoda/target/release/nanoda_bin "$RUNNER_TEMP/tools/"
+          fi
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+          (cd upstream/lean && lake exe cache get)
+      - name: Run the selected checks and inventory transitive axioms
+        run: python3 scripts/frontier.py "$FAMILY" --upstream upstream/lean
+      - name: Retain partial evidence even on failure
+        if: always()
+        run: |
+          echo "${{ job.status }}" > packet/job-status.txt
+          cat packet/packet.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ inputs.family }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet/
+          if-no-files-found: error

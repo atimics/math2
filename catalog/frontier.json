@@ -1,0 +1,73 @@
+{
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "families": {
+    "388": {
+      "domain_review": "pending",
+      "outstanding": [
+        "Match formal solution and breakdown predicates to the intended PDE definitions."
+      ],
+      "checks": {
+        "NavierStokesStableBlowup": {
+          "declaration": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.stable_first_singularities",
+          "solution_module": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.StableFirstSingularities",
+          "nanoda": false
+        }
+      }
+    },
+    "389": {
+      "domain_review": "pending",
+      "outstanding": [
+        "Review the formal interfaces, hypotheses and intended scope with a domain expert."
+      ],
+      "checks": {
+        "GrandRiemannHypothesis": {
+          "declaration": "OAI.NumberTheory.Langlands.Challenges.grandRiemannHypothesis",
+          "solution_module": "OAI.NumberTheory.Langlands.Challenges.GrandRiemannHypothesis",
+          "nanoda": true
+        },
+        "GeneralizedRamanujan": {
+          "declaration": "OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan",
+          "solution_module": "OAI.NumberTheory.Langlands.Challenges.GeneralizedRamanujan",
+          "nanoda": true
+        },
+        "GlobalLanglandsGroup": {
+          "declaration": "OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup",
+          "solution_module": "OAI.NumberTheory.Langlands.Challenges.GlobalLanglandsGroup",
+          "nanoda": true
+        },
+        "LanglandsFunctoriality": {
+          "declaration": "OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality",
+          "solution_module": "OAI.NumberTheory.Langlands.Challenges.LanglandsFunctoriality",
+          "nanoda": true
+        }
+      }
+    },
+    "390": {
+      "domain_review": "pending",
+      "outstanding": [
+        "Review topology, maximality, visibility and extension regularity."
+      ],
+      "checks": {
+        "CosmicCensorship": {
+          "declaration": "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.cosmicCensorship",
+          "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.CosmicCensorship",
+          "nanoda": true
+        }
+      }
+    },
+    "391": {
+      "domain_review": "pending",
+      "outstanding": [
+        "Check the quantified dimensions, particle counts, input measure and decoder."
+      ],
+      "checks": {
+        "NewtonianHaltingProbability": {
+          "declaration": "OAI.MathematicalPhysics.NewtonianMotion.gaussianHaltingProbability",
+          "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.Four.NewtonianHaltingProbability",
+          "nanoda": true
+        }
+      }
+    }
+  }
+}

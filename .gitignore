@@ -1,3 +1,5 @@
 .lake/
 upstream/
 axioms.txt
+packet/
+__pycache__/

@@ -212,6 +212,33 @@ certification algorithm.
 | 4 | Arithmetic expander pilot | Explicit theorem-to-construction bridge; equal-size/degree spectral and mixing baselines |
 | 5 | Fluid and vacuum-collapse numerical testbeds | Reproducible initial data, constraint/residual tests, resolution sweeps and cautious interpretation; no claims of validating singularities numerically |
 
+### Producing a review packet
+
+Use **Actions → Frontier review packet → Run workflow**. Start with family
+388. The workflow uses the exact release above and records every family in
+[the review manifest](../catalog/frontier.json), including those left unrun.
+Each selection checks the named headline declarations only. Family 389 runs
+its four configurations separately. Configurations requiring nanoda run it
+in addition to the built-in kernel. The 388 configuration disables nanoda.
+
+Download the review artifact even if a job failed. Check `job-status.txt`,
+`packet.json`, the tool pins in the saved workflow, and the individual
+comparator and statement logs. Compare the full Lean types and hypotheses
+with the conventional statements. Record an expert's assessment, remaining
+assumptions and review reference separately. No workflow result changes the
+domain review status, earlier upstream pin or checked-corollary index.
+A null inventory means no report was available. An empty list means the
+named declaration was reported axiom-free. Inspect the stage result too.
+
+For an offline inventory run `python3 scripts/frontier.py 388` in math2.
+This writes `packet/packet.json` with every check unrun. Use
+`python3 scripts/test_frontier.py` to exercise the failure cases without
+a build. The full manual job requires Linux, systemd, Landlock, sufficient
+runner disk and RAM, and the pinned tools. Hosted jobs use the system manager
+to start a restricted service as the unprivileged runner. Local runs use the
+user manager. Comparator itself builds both modules before the Lean probe. A setup failure leaves the
+checks unrun. An interrupted run can leave partial logs.
+
 For formal review, follow
 [upstream Comparator instructions](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/README.md)
 from a checkout pinned to the release. Build only the required libraries;
