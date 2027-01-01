@@ -20,6 +20,12 @@ jobs:
 
       - uses: actions/checkout@v4
 
+      - name: Validate programmable primitive index and dependency plans
+        run: |
+          python3 scripts/primitives.py check
+          python3 scripts/primitives.py plan approximation.pi_mobius
+          python3 scripts/primitives.py plan algebra.extension_projection
+
       - name: Vendored comparators match openai/math byte for byte
         run: |
           git clone --filter=blob:none --no-checkout https://github.com/openai/math upstream
@@ -46,11 +52,14 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          lake build Corollaries Fidelity FidelityAlt UpstreamEuclideanRamsey EndToEnd 2>&1 | tee build.log || {
+          lake build Math2 Corollaries Fidelity FidelityAlt UpstreamEuclideanRamsey EndToEnd 2>&1 | tee build.log || {
             # Surface every Lean error as an annotation (readable via the checks API).
             python3 scripts/annotate.py build.log
             exit 1
           }
+
+      - name: Public Math2 consumer examples
+        run: lake env lean scripts/ProgramExamples.lean
 
       - name: Axiom checker self-test
         run: python3 scripts/check_axioms.py --self-test

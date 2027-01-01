@@ -11,6 +11,10 @@ require mathlib from git
 @[default_target]
 lean_lib Corollaries where
 
+/-- Programmable core: reusable mathematical operators and proof compositions. -/
+@[default_target]
+lean_lib Math2 where
+
 /-- Kernel checks against verbatim copies of OpenAI's comparator statements. -/
 lean_lib Fidelity where
 

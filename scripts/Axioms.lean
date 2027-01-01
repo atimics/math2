@@ -1,4 +1,5 @@
 import Corollaries
+import Math2
 import Fidelity.Checks
 import Fidelity.Henon
 import Fidelity.Parity
@@ -137,6 +138,12 @@ import Fidelity.AxiomGuard
 #assert_standard_axioms Fidelity.ramsey_of_cospherical_of_algebraic
 #assert_standard_axioms Fidelity.ramsey_iff_cospherical_of_algebraic
 
+#assert_standard_axioms Math2.approximationSpectrum_mobius
+#assert_standard_axioms Math2.pi_spectrum
+#assert_standard_axioms Math2.mobius_pi_spectrum
+#assert_standard_axioms Math2.projection_of_split_inverse
+#assert_standard_axioms Math2.projection_of_kaplansky_extension
+
 #print axioms Corollaries.real_zero_le_seven_eighths
 #print axioms Corollaries.siegel_explicit
 #print axioms Corollaries.siegel_of_sevenEighths
@@ -253,3 +260,8 @@ import Fidelity.AxiomGuard
 #print axioms Fidelity.fieldCriterion_of_sphere
 #print axioms Fidelity.ramsey_of_cospherical_of_algebraic
 #print axioms Fidelity.ramsey_iff_cospherical_of_algebraic
+#print axioms Math2.approximationSpectrum_mobius
+#print axioms Math2.pi_spectrum
+#print axioms Math2.mobius_pi_spectrum
+#print axioms Math2.projection_of_split_inverse
+#print axioms Math2.projection_of_kaplansky_extension
